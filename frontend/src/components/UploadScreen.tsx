@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { FileUp, Sparkles, Clock, Award, User, Hash, CheckCircle2, AlertCircle, Loader2, Smartphone, Server } from 'lucide-react';
+import { FileUp, Sparkles, Clock, Award, User, Hash, CheckCircle2, AlertCircle, Loader2, Smartphone } from 'lucide-react';
 import { ExamConfig, ParsedPaper } from '../types';
-import { apiUrl, getServerBaseUrl, isNativeApp, setServerBaseUrl } from '../api';
+import { apiUrl } from '../api';
 
 interface UploadScreenProps {
   config: ExamConfig;
@@ -22,8 +22,6 @@ export const UploadScreen: React.FC<UploadScreenProps> = ({
   const [error, setError] = useState<string | null>(null);
   const [language, setLanguage] = useState<'english' | 'hindi' | 'auto'>('english');
   const [installPrompt, setInstallPrompt] = useState<any>(null);
-  const [serverUrl, setServerUrl] = useState(() => getServerBaseUrl());
-  const [showServerConfig, setShowServerConfig] = useState(() => isNativeApp() || Boolean(getServerBaseUrl()));
 
   useEffect(() => {
     const handler = (e: Event) => {
@@ -393,41 +391,6 @@ export const UploadScreen: React.FC<UploadScreenProps> = ({
                 className="w-full px-3 py-2 text-sm border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
               />
             </div>
-          </div>
-
-          <div className="bg-slate-50 border border-slate-200 rounded-lg p-3.5 text-xs text-slate-600 space-y-2">
-            <div className="flex items-center justify-between">
-              <span className="font-semibold text-slate-800 flex items-center gap-1.5">
-                <Server className="w-3.5 h-3.5 text-blue-700" />
-                Backend Server URL {isNativeApp() ? '(Required on Phone)' : '(Optional)'}
-              </span>
-              {!isNativeApp() && (
-                <button
-                  type="button"
-                  onClick={() => setShowServerConfig((v) => !v)}
-                  className="text-[11px] text-blue-700 font-semibold hover:underline cursor-pointer"
-                >
-                  {showServerConfig ? 'Hide' : 'Configure'}
-                </button>
-              )}
-            </div>
-            {showServerConfig && (
-              <div className="space-y-1.5 pt-1">
-                <input
-                  type="url"
-                  value={serverUrl}
-                  onChange={(e) => {
-                    setServerUrl(e.target.value);
-                    setServerBaseUrl(e.target.value);
-                  }}
-                  placeholder="http://192.168.1.10:8000 (leave empty on same host)"
-                  className="w-full px-2.5 py-1.5 text-xs border border-slate-300 rounded bg-white focus:outline-none focus:ring-2 focus:ring-blue-600"
-                />
-                <p className="text-[11px] text-slate-500">
-                  On Android APK, enter your PC&apos;s Wi-Fi IP (e.g. <code>http://192.168.x.x:8000</code>) or hosted HTTPS URL.
-                </p>
-              </div>
-            )}
           </div>
 
           <div className="bg-slate-50 border border-slate-200 rounded-lg p-3.5 text-xs text-slate-600 space-y-1.5">
