@@ -1,0 +1,11 @@
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/android/
+remotion/node_modules/
+uploads/
+renders/
+__pycache__/
+*.pyc
+*.apk
+.env

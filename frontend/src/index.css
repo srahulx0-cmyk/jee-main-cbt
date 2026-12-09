@@ -1,0 +1,48 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+
+@layer base {
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .font-mono-timer {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+/* Authentic NTA JEE Main Question Palette Shapes */
+.nta-shape-not-visited {
+  background: #f1f5f9;
+  color: #1e293b;
+  border: 1px solid #94a3b8;
+  border-radius: 4px;
+}
+
+.nta-shape-not-answered {
+  background: #e53e3e;
+  color: #ffffff;
+  clip-path: polygon(0 0, 100% 0, 100% 72%, 75% 100%, 25% 100%, 0 72%);
+  border-radius: 3px;
+}
+
+.nta-shape-answered {
+  background: #2f855a;
+  color: #ffffff;
+  clip-path: polygon(25% 0, 75% 0, 100% 28%, 100% 100%, 0 100%, 0 28%);
+  border-radius: 3px;
+}
+
+.nta-shape-marked {
+  background: #6b46c1;
+  color: #ffffff;
+  border-radius: 9999px;
+}
+
+.nta-shape-answered-marked {
+  background: #6b46c1;
+  color: #ffffff;
+  border-radius: 9999px;
+  position: relative;
+}
